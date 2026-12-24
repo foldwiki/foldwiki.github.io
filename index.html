@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Foldwiki: fold your Obsidian inbox with Claude</title>
+<meta name="description" content="A free Claude plugin that sorts a messy Obsidian inbox into linked notes. You approve the plan before anything changes, and you can undo a run.">
+<meta property="og:title" content="Fold your Obsidian inbox">
+<meta property="og:description" content="A free Claude plugin. You approve the plan before anything changes.">
+<meta property="og:url" content="https://foldwiki.github.io/">
+<meta property="og:image" content="https://foldwiki.github.io/og.png">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ffc414">
+<link rel="canonical" href="https://foldwiki.github.io/">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/dela-gothic-one.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/schibsted-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Foldwiki","description":"A free Claude plugin that sorts a messy Obsidian inbox into linked notes, after you approve the plan.","url":"https://foldwiki.github.io/","applicationCategory":"ProductivityApplication","operatingSystem":"Windows, macOS","license":"https://opensource.org/license/mit","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar">
+  <a class="brand" href="./"><img src="icon.svg" alt="" width="40" height="40">Foldwiki</a>
+  <nav aria-label="Main"><a href="#install">Install</a><a href="#questions">Questions</a><a href="https://github.com/foldwiki/foldwiki">GitHub</a></nav>
+</header>
+
+<main id="main">
+<section class="hero" id="hero" data-state="mess" aria-labelledby="title">
+  <h1 id="title">Fold your <br>Obsidian <br>inbox</h1>
+  <svg id="threads" aria-hidden="true"></svg>
+  <div id="desk" aria-hidden="true"></div>
+  <div class="pitch">
+    <p class="lead">Foldwiki is a free Claude plugin. It finds where your loose notes belong, shows you a plan, and waits for your yes.</p>
+    <p class="say" id="say" role="status"></p>
+    <div class="acts"><button id="go" type="button">Fold this inbox</button><button id="no" type="button" class="quiet" hidden></button><a class="own" href="#install">Install it free</a></div>
+  </div>
+</section>
+
+<section class="plan" aria-labelledby="plan-h">
+  <div class="wrap">
+    <div class="told">
+      <h2 id="plan-h">You mark up the plan like a draft</h2>
+      <p>Say “fold my inbox” and Claude answers with a table: which note each scrap belongs in, and why. Change any row in your own words. Your files wait.</p>
+      <p>These rows come from our sample vault, which you can <a href="https://github.com/foldwiki/foldwiki/tree/main/sample-vault">download and practise on</a>.</p>
+    </div>
+    <div class="sheet">
+      <table>
+        <caption>Fold plan</caption>
+        <thead><tr><th scope="col">#</th><th scope="col">Scrap</th><th scope="col">What happens</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td>Untitled 14</td><td><b>Merge</b> into Spaced repetition. It disagrees with your note, so both sides stay.</td></tr>
+          <tr><td>2</td><td>balcony</td><td><b>Merge</b> into Garden plan.</td></tr>
+          <tr class="cut"><td>3</td><td>shopping</td><td><b>Archive.</b> The date has passed.</td></tr>
+          <tr><td>4</td><td>2026-11-03 clip</td><td><b>New note:</b> Let folders emerge like desire paths.</td></tr>
+        </tbody>
+      </table>
+      <p class="foot">Nothing has changed yet.</p>
+      <p class="pen">yes, except 3!<svg class="ring" viewBox="0 0 300 80" preserveAspectRatio="none" aria-hidden="true"><path d="M22 44C18 16 110 4 176 8c70 4 112 18 104 40-8 24-108 28-170 24C52 68 12 58 30 32"/></svg></p>
+    </div>
+  </div>
+</section>
+
+<section class="leaflet" aria-labelledby="leaf-h">
+  <h2 id="leaf-h">What it does with your files</h2>
+  <div class="pleats">
+    <article><h3>It asks before it writes</h3><p>We told it “I’m in a hurry, don’t ask me anything”. It still showed the plan first.</p></article>
+    <article><h3>It keeps every scrap</h3><p>Each one moves to an archive folder, word for word. New lines in your notes link back to it.</p></article>
+    <article><h3>It leaves your words alone</h3><p>It adds to a note and keeps what you wrote. When a scrap contradicts you, both versions stay.</p></article>
+    <article><h3>It can unfold</h3><p>Say “undo the last fold”. If you’ve edited a note since, it asks what to do with it.</p></article>
+  </div>
+</section>
+
+<section class="install" id="install" aria-labelledby="inst-h">
+  <div class="wrap">
+    <h2 id="inst-h">Four folds to install it</h2>
+    <p class="need">You need the <a href="https://claude.com/download">Claude desktop app</a>, a paid Claude plan and a folder of Markdown notes. You won’t need a terminal.</p>
+    <ol>
+      <li><svg viewBox="0 0 200 200" aria-hidden="true"><path class="p" d="M20 20H180V180H20Z"/><path class="c" d="M100 20 180 100 100 180 20 100Z"/></svg><p>In Claude, open <b>Plugins</b>. In some versions it’s under <b>Customize</b>.</p></li>
+      <li><svg viewBox="0 0 200 200" aria-hidden="true"><path class="p" d="M100 20H180V180H20V100Z"/><path class="f" d="M100 20 20 100H100Z"/><path class="c" d="M100 20 180 100 100 180 20 100"/><path class="a" d="M34 34Q70 34 78 70M64 62 79 72 88 56"/></svg><p>Choose <b>Add</b>, then <b>Add marketplace</b>, and enter <code>foldwiki/foldwiki</code></p></li>
+      <li><svg viewBox="0 0 200 200" aria-hidden="true"><path class="p" d="M100 20 180 100V180H100L20 100Z"/><path class="f" d="M100 20 20 100H100ZM100 20 180 100H100ZM20 100 100 180V100Z"/><path class="c" d="M180 100 100 180"/><path class="a" d="M166 166Q130 166 122 130M136 138 121 128 112 144"/></svg><p>Add the <b>Foldwiki</b> plugin.</p></li>
+      <li><svg viewBox="0 0 200 200" aria-hidden="true"><path class="f" d="M100 20 180 100 100 180 20 100Z"/><path class="l" d="M100 20V180M20 100H180"/></svg><p>Start a conversation, connect your notes folder and say <b>“set up Foldwiki”</b>.</p></li>
+    </ol>
+    <p class="care">Foldwiki is a set of written instructions for Claude. We test them, and Claude can still get something wrong. Keep a backup of your vault.</p>
+  </div>
+</section>
+
+<section class="questions" id="questions" aria-labelledby="q-h">
+  <div class="wrap">
+    <h2 id="q-h">Questions</h2>
+    <div>
+      <details><summary>Who can read my notes?</summary><p>We can’t. Foldwiki sends us nothing. The notes Claude opens are processed by Claude under your own account and its privacy settings. You can list private folders in <b>Foldwiki Rules</b>, and Foldwiki is told never to open them.</p></details>
+      <details><summary>Will it reorganise my whole vault?</summary><p>No. It uses the folders you already have, takes up to 15 scraps at a time and only touches the notes in the plan.</p></details>
+      <details><summary>I already use Claude Code. Is this for me?</summary><p>It works there, but you may want something with more commands. We made Foldwiki for people who would rather not open a terminal.</p></details>
+      <details><summary>Do I need Obsidian?</summary><p>Any folder of Markdown files works. Obsidian makes the links pleasant to follow.</p></details>
+      <details><summary>What does it cost?</summary><p>The plugin is free under the MIT license. You need your own paid Claude plan.</p></details>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap">
+  <p class="last"><a href="#install">Go fold something</a></p>
+  <p>Foldwiki is an independent project, not affiliated with Obsidian or Anthropic. This site sets no cookies and has no trackers. <a href="https://github.com/foldwiki/foldwiki/issues">Report a problem</a></p>
+</div></footer>
+<script type="module" src="main.js"></script>
+</body>
+</html>
