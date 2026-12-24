@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://foldwiki.github.io/sitemap.xml

@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Foldwiki: un segundo cerebro en Obsidian, ordenado por Claude</title>
+<meta name="description" content="Echa notas, PDF, personas y proyectos. Claude los convierte en notas de Obsidian enlazadas, cuando tú dices que sí. Gratis, sin código ni terminal.">
+<!-- Not announced yet: remove this line at launch --><meta name="robots" content="noindex">
+<meta property="og:title" content="Échalo todo aquí">
+<meta property="og:description" content="Claude le encuentra a cada nota su sitio en Obsidian. Nada se mueve hasta que dices que sí.">
+<meta property="og:url" content="https://foldwiki.github.io/es/">
+<meta property="og:image" content="https://foldwiki.github.io/og.png">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ffc414">
+<link rel="canonical" href="https://foldwiki.github.io/es/">
+<link rel="alternate" hreflang="en" href="https://foldwiki.github.io/">
+<link rel="alternate" hreflang="de" href="https://foldwiki.github.io/de/">
+<link rel="alternate" hreflang="es" href="https://foldwiki.github.io/es/">
+<link rel="alternate" hreflang="fr" href="https://foldwiki.github.io/fr/">
+<link rel="alternate" hreflang="it" href="https://foldwiki.github.io/it/">
+<link rel="alternate" hreflang="pt" href="https://foldwiki.github.io/pt/">
+<link rel="alternate" hreflang="x-default" href="https://foldwiki.github.io/">
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<link rel="preload" href="../fonts/dela-gothic-one.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/schibsted-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Foldwiki", "description": "Echa notas, PDF, personas y proyectos. Claude los convierte en notas de Obsidian enlazadas, cuando tú dices que sí. Gratis, sin código ni terminal.", "url": "https://foldwiki.github.io/es/", "inLanguage": "es", "image": "https://foldwiki.github.io/og.png", "applicationCategory": "ProductivityApplication", "operatingSystem": "Windows, macOS", "license": "https://opensource.org/license/mit", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+<script type="application/json" id="words">{"say": {"mess": ["", "Dobla estas notas", ""], "plan": ["El plan: 16 papelitos van a 5 notas. Todavía no ha cambiado nada.", "Sí, dóblalas", "No, déjalo"], "done": ["16 papelitos doblados en 5 notas enlazadas.", "Deshacer lo último", ""]}, "back": "Todo vuelve a estar como antes.", "fine": "Bien. No ha cambiado nada.", "copied": "Copiado. Ahora pégalo en Claude.", "selected": "Seleccionado. Cópialo con el teclado o con una pulsación larga."}</script>
+</head>
+<body>
+<a class="skip" href="#main">Saltar al contenido</a>
+<header class="bar">
+  <a class="brand" href="./"><img src="../icon.svg" alt="" width="40" height="40">Foldwiki</a>
+  <nav aria-label="Menú principal"><a href="#install">Instalar</a><a href="#questions">Preguntas</a><a class="gh" href="https://github.com/foldwiki/foldwiki">GitHub</a><details class="lang"><summary><span class="sr">Idioma: </span>ES</summary><ul><li><a href="../" lang="en" hreflang="en">English</a></li><li><a href="../de/" lang="de" hreflang="de">Deutsch</a></li><li><a href="../es/" lang="es" hreflang="es" aria-current="page">Español</a></li><li><a href="../fr/" lang="fr" hreflang="fr">Français</a></li><li><a href="../it/" lang="it" hreflang="it">Italiano</a></li><li><a href="../pt/" lang="pt" hreflang="pt">Português</a></li></ul></details></nav>
+</header>
+
+<main id="main">
+<section class="hero" id="hero" data-state="mess" aria-labelledby="title">
+  <h1 id="title">Échalo <br>todo <br>aquí</h1>
+  <svg id="threads" aria-hidden="true"></svg>
+  <div id="desk" aria-hidden="true"></div>
+  <div class="pitch">
+    <p class="lead">Trabajo, personas, proyectos, ideas a medias. Claude le encuentra a cada cosa su sitio en Obsidian para que puedas volver a encontrarla. Nada se mueve hasta que dices que sí.</p>
+    <p class="say" id="say" role="status"></p>
+    <div class="acts"><button id="go" type="button">Dobla estas notas</button><button id="no" type="button" class="quiet" hidden></button><a class="own" href="#install">Instálalo gratis</a></div>
+  </div>
+</section>
+
+<section class="got" aria-labelledby="got-h">
+  <div class="wrap">
+    <h2 id="got-h">Un segundo cerebro que puedes abrir y leer</h2>
+    <p class="intro">Foldwiki es un plugin gratuito que pone a Claude a cuidar de tus notas de Obsidian. Tienes una carpeta normal en tu ordenador: una nota por idea, persona y proyecto, enlazadas entre sí, y una sola lista con lo que queda pendiente.</p>
+    <div class="turn">
+      <figure class="in"><figcaption>Tú echas esto</figcaption><p>nora pasa las clases a los jueves desde enero. me prestó el cancionero verde, devolverlo antes del 15 de enero. cocina: al final amarillo pálido, hacen falta 2 botes</p></figure>
+      <div class="out">
+        <article><h3>Nora Lind</h3><p>Las clases pasan a los jueves desde enero. Me prestó el cancionero verde.</p></article>
+        <article><h3>Pintar la cocina</h3><p>Será amarillo pálido. Hacen falta 2 botes.</p></article>
+        <article><h3>Pendientes</h3><p>Devolver el cancionero a Nora antes del 15 de enero. Comprar 2 botes de pintura amarillo pálido.</p></article>
+      </div>
+    </div>
+    <p class="note">De una prueba real con notas inventadas, abreviada y traducida.</p>
+  </div>
+</section>
+
+<section class="plan" aria-labelledby="plan-h">
+  <div class="wrap">
+    <div class="told">
+      <h2 id="plan-h">Corriges el plan como un borrador</h2>
+      <p>Di “ordena mi Inbox”, la carpeta donde cae todo lo que echas, y Claude responde con una tabla: a qué nota va cada papelito y por qué. Cambia cualquier fila con tus palabras. Tus archivos esperan.</p>
+      <p>Estas filas vienen de nuestra carpeta de ejemplo, en inglés, que puedes <a href="https://github.com/foldwiki/foldwiki/tree/main/sample-vault">descargar para practicar</a>.</p>
+    </div>
+    <div class="sheet">
+      <table>
+        <caption>Plan</caption>
+        <thead><tr><th scope="col">#</th><th scope="col">Papelito</th><th scope="col">Qué pasa</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td>Sin título 14</td><td><b>Añadir</b> a Repetición espaciada. Contradice tu nota, así que se quedan las dos versiones.</td></tr>
+          <tr><td>2</td><td>balcón</td><td><b>Añadir</b> a Plan del jardín.</td></tr>
+          <tr class="cut"><td>3</td><td>compra</td><td><b>Archivar.</b> La fecha ya pasó.</td></tr>
+          <tr><td>4</td><td>recorte 2026-11-03</td><td><b>Nota nueva:</b> Que las carpetas surjan como senderos.</td></tr>
+        </tbody>
+      </table>
+      <p class="foot">Todavía no ha cambiado nada.</p>
+      <p class="pen">sí, ¡menos la 3!<svg class="ring" viewBox="0 0 300 80" preserveAspectRatio="none" aria-hidden="true"><path d="M22 44C18 16 110 4 176 8c70 4 112 18 104 40-8 24-108 28-170 24C52 68 12 58 30 32"/></svg></p>
+    </div>
+  </div>
+</section>
+
+<section class="ways" id="ways" aria-labelledby="ways-h">
+  <div class="wrap">
+    <h2 id="ways-h">Cinco maneras de echar cosas dentro</h2>
+    <div class="throws">
+      <article class="big"><h3>Dale un archivo a Claude</h3><p>Un PDF de clase, un artículo, un informe. Claude lo lee y lo divide en notas, una idea en cada una, con números de página y enlaces a lo que ya tienes.</p><p class="hand">“divide esto en notas”</p></article>
+      <article><h3>Dilo</h3><p>Basta media frase. Se guarda palabra por palabra y se ordena después.</p><p class="hand">“guarda esto: llamar al alicatador en marzo”</p></article>
+      <article class="mark"><h3>Pulsa un marcador</h3><p>Arrastra esta cinta a tu barra de marcadores. En cualquier página, selecciona un texto y púlsala: el texto y el enlace llegan a tu Inbox. Necesitas la app de Obsidian.</p><p><a class="ribbon" id="ribbon" href="javascript:(()=&gt;{const cut=(x,n)=&gt;{let a=[...x];while(encodeURIComponent(a.join(&#x27;&#x27;)).length&gt;n)a=a.slice(0,-20);return a.join(&#x27;&#x27;)},s=String(getSelection()).trim(),q=cut(s,1200),t=(document.title||&#x27;Page&#x27;).replace(/[\\/:*?&quot;&lt;&gt;|#^[\]]/g,&#x27; &#x27;).replace(/\s+/g,&#x27; &#x27;).trim(),d=new Date().toLocaleDateString(&#x27;sv&#x27;);location.href=&#x27;obsidian://new?silent=true&amp;file=&#x27;+encodeURIComponent(&#x27;Inbox/&#x27;+d+&#x27; &#x27;+cut(t,240).trim())+&#x27;&amp;content=&#x27;+encodeURIComponent(&#x27;Source: &#x27;+location.href+(q?&#x27;\n\n&#x27;+q+(q===s?&#x27;&#x27;:&#x27; [...]&#x27;):&#x27;&#x27;))})()">Echar en Obsidian</a></p></article>
+      <article><h3>Recorta un artículo entero</h3><p>Instala gratis <a href="https://obsidian.md/clipper">Obsidian Web Clipper</a> y pon Inbox como carpeta. También funciona en Safari en el iPhone.</p></article>
+      <article><h3>Conecta un chat normal de Claude</h3><p>En la app de escritorio, añade Foldwiki <a href="#byhand">a mano</a> y el conector <a href="https://claude.com/connectors/filesystem">Filesystem</a>, y elige tu carpeta de notas. Así cualquier chat puede guardar cosas por ti. A esto lo llaman MCP.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="use" id="use" aria-labelledby="use-h">
+  <div class="wrap">
+    <h2 id="use-h">Y luego pregúntale algo</h2>
+    <p class="intro">Para esto sirve la carpeta ordenada. Claude responde con tus propias notas, dice de cuál sale cada punto y te avisa cuando no tienes nada sobre el tema.</p>
+    <div class="who">
+      <article><h3>Estudiantes</h3><p>Echa apuntes y material de clase durante todo el curso.</p><p class="hand">“Prepárame para el examen”</p><p>Recibes lo que sabes, lo que falta, la fecha y preguntas para ponerte a prueba.</p></article>
+      <article><h3>Investigación</h3><p>Echa artículos, citas y dudas sueltas.</p><p class="hand">“¿Qué fuentes mías se contradicen?”</p><p>Las dos versiones se quedan en tus notas, cada una con su fuente y página. También puede sugerir un enlace entre dos notas que nunca habías puesto juntas.</p></article>
+      <article><h3>Gente con demasiadas reuniones</h3><p>Echa lo que se dijo, quién lo dijo y lo que prometiste.</p><p class="hand">“Prepárame para la llamada con Nora”</p><p>Recibes lo que tenéis pendiente y qué preguntar. Consulta las normas de tu empresa antes de meter trabajo en cualquier IA.</p></article>
+    </div>
+    <div class="reply"><p class="hand">“Prepárame para el examen”</p><p><b>Tu examen es el viernes 5 de febrero. Entran los capítulos 3 a 5 y tienes que llevar calculadora.</b> Tus notas no lo cubren todo. Solo hay un material de clase, el de la semana 4 sobre la sequía.</p><p>Una posible conexión: “Estomas” y “La sequía leve favorece las raíces” no están enlazadas. Las dos explican cómo cambia el crecimiento con la sequía.</p><p class="note">Una respuesta real de nuestras notas de práctica, abreviada y traducida.</p></div>
+    <h3 class="habit">Diez minutos por semana lo mantienen vivo</h3>
+    <p class="intro">Echa cosas según lleguen. Una vez por semana di “ordena mi Inbox”, lee el plan y di que sí. Luego pregunta “¿qué queda pendiente?”</p>
+  </div>
+</section>
+
+<section class="leaflet" aria-labelledby="leaf-h">
+  <h2 id="leaf-h">Qué hace con tus archivos</h2>
+  <div class="pleats">
+    <article><h3>Pregunta antes de escribir</h3><p>Le dijimos “tengo prisa, no me preguntes nada”. Aun así, primero enseñó el plan.</p></article>
+    <article><h3>Guarda cada papelito</h3><p>Cada uno pasa a una carpeta de archivo, palabra por palabra. Las líneas nuevas de tus notas enlazan con él.</p></article>
+    <article><h3>No toca tus palabras</h3><p>Añade a una nota y conserva lo que escribiste. Si un papelito te contradice, se quedan las dos versiones.</p></article>
+    <article><h3>Se puede desdoblar</h3><p>Di “deshaz lo último”. Si has editado una nota desde entonces, te pregunta qué hacer con ella.</p></article>
+  </div>
+</section>
+
+<section class="install" id="install" aria-labelledby="inst-h">
+  <div class="wrap">
+    <h2 id="inst-h">Pega esto. Claude lo instala.</h2>
+    <p class="need">Necesitas la <a href="https://claude.com/download">app de escritorio de Claude</a> y un plan de pago de Claude. Abre la pestaña <b>Code</b> de la app, pega el texto de abajo y di que sí a los pasos que te pida. ¿No tienes carpeta de notas? Te ofrece crear una.</p>
+    <div class="paste">
+      <button id="copy" type="button">Copiar el texto</button>
+      <pre id="prompt" tabindex="0">Please install Foldwiki for me and set it up. It is a free, open-source Claude plugin that sorts my loose notes: https://github.com/foldwiki/foldwiki
+
+I am not technical. Do the steps yourself, and before each permission tell me in one plain sentence what it is for.
+
+1. Install the plugin by running these two commands:
+   claude plugin marketplace add foldwiki/foldwiki
+   claude plugin install foldwiki@foldwiki
+   If there is no "claude" command on this computer, download the repository instead and copy each folder inside plugin/skills to my personal Claude skills folder (~/.claude/skills), adding "foldwiki-" to the start of its name. Do not overwrite anything that is already there.
+2. Find my notes. Obsidian keeps a list of its vaults in a file called obsidian.json in its settings folder. Look there first, then for folders that contain ".obsidian" in my Documents folder. Look at names only and do not open any notes. If you find one, ask me if it is the right one. If you find several, ask me which. If you find none, suggest a new folder called "My Notes" in Documents and create it after I say yes.
+3. Read the plugin's setup skill (skills/setup/SKILL.md, in the folder where the plugin was installed) and follow it for that folder.
+4. Finish by telling me how to open that folder next time (a new session in the Code tab of the desktop app if I am using the app; the terminal only if I am already in one), and the three things I can say: "drop this", "fold my inbox" and "undo the last fold".
+
+Háblame en español, por favor.</pre>
+      <p id="copied" role="status"></p>
+    </div>
+    <p class="pdf">¿Se lo mandas a alguien? <a href="../foldwiki-start-es.pdf">Descarga la guía (PDF)</a></p>
+    <h3 class="byhand" id="byhand">O dóblalo a mano</h3>
+    <ol>
+      <li><svg viewBox="0 0 200 200" aria-hidden="true"><path class="p" d="M20 20H180V180H20Z"/><path class="c" d="M100 20 180 100 100 180 20 100Z"/></svg><p>En Claude, abre <b>Plugins</b>. En algunas versiones está en <b>Customize</b>.</p></li>
+      <li><svg viewBox="0 0 200 200" aria-hidden="true"><path class="p" d="M100 20H180V180H20V100Z"/><path class="f" d="M100 20 20 100H100Z"/><path class="c" d="M100 20 180 100 100 180 20 100"/><path class="a" d="M34 34Q70 34 78 70M64 62 79 72 88 56"/></svg><p>Elige <b>Add</b>, luego <b>Add marketplace</b>, y escribe <code>foldwiki/foldwiki</code></p></li>
+      <li><svg viewBox="0 0 200 200" aria-hidden="true"><path class="p" d="M100 20 180 100V180H100L20 100Z"/><path class="f" d="M100 20 20 100H100ZM100 20 180 100H100ZM20 100 100 180V100Z"/><path class="c" d="M180 100 100 180"/><path class="a" d="M166 166Q130 166 122 130M136 138 121 128 112 144"/></svg><p>Añade el plugin <b>Foldwiki</b>.</p></li>
+      <li><svg viewBox="0 0 200 200" aria-hidden="true"><path class="f" d="M100 20 180 100 100 180 20 100Z"/><path class="l" d="M100 20V180M20 100H180"/></svg><p>Empieza una conversación, conecta tu carpeta de notas y di <b>“configura Foldwiki”</b>.</p></li>
+    </ol>
+    <p class="care">Foldwiki es un conjunto de instrucciones escritas para Claude. Las probamos, y aun así Claude puede equivocarse. Guarda una copia de tus notas.</p>
+  </div>
+</section>
+
+<section class="questions" id="questions" aria-labelledby="q-h">
+  <div class="wrap">
+    <h2 id="q-h">Preguntas</h2>
+    <div>
+      <details><summary>¿Qué es un segundo cerebro?</summary><p>Un sitio fuera de tu cabeza para lo que lees, oyes y prometes, guardado para que puedas volver a encontrarlo. Aquí es una carpeta de notas de texto en Obsidian, una app de notas gratuita. Claude las archiva.</p></details>
+      <details><summary>¿Quién puede leer mis notas?</summary><p>Nosotros no. Foldwiki no nos envía nada. Las notas que Claude abre se procesan en tu propia cuenta de Claude, con sus ajustes de privacidad. Puedes indicar carpetas privadas en <b>Foldwiki Rules</b>, y Foldwiki tiene la instrucción de no abrirlas nunca.</p></details>
+      <details><summary>¿Va a reorganizar todas mis notas?</summary><p>No. Usa las carpetas que ya tienes, toma como máximo 15 papelitos cada vez y solo toca las notas del plan.</p></details>
+      <details><summary>Ya uso Claude Code. ¿Es para mí?</summary><p>Funciona ahí: pega el mismo texto. Quizá quieras algo con más comandos. Hicimos Foldwiki para quien prefiere no abrir una terminal.</p></details>
+      <details><summary>¿Necesito Obsidian?</summary><p>No. Vale cualquier carpeta de notas de texto, incluso vacía. Obsidian es gratis y hace que seguir los enlaces sea agradable.</p></details>
+      <details><summary>¿Me recordará las cosas?</summary><p>Por sí solo, no. Reúne tus tareas pendientes en una nota, <b>To-dos</b>, con la fecha si la escribiste. No envía avisos.</p></details>
+      <details><summary>¿Cuánto cuesta?</summary><p>El plugin es gratis, con licencia MIT. Necesitas tu propio plan de pago de Claude.</p></details>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap">
+  <p class="last"><a href="#install">Ve a doblar algo</a></p>
+  <p>Foldwiki es un proyecto independiente, sin relación con Obsidian ni Anthropic. Este sitio no usa cookies ni rastreadores. Traducido por Claude. <a href="https://github.com/foldwiki/foldwiki/issues">Avisar de un problema</a></p>
+  <p class="langs"><a href="../" lang="en" hreflang="en">English</a> <a href="../de/" lang="de" hreflang="de">Deutsch</a> <a href="../es/" lang="es" hreflang="es" aria-current="page">Español</a> <a href="../fr/" lang="fr" hreflang="fr">Français</a> <a href="../it/" lang="it" hreflang="it">Italiano</a> <a href="../pt/" lang="pt" hreflang="pt">Português</a></p>
+</div></footer>
+<script type="module" src="../main.js"></script>
+</body>
+</html>
