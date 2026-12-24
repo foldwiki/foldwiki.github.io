@@ -25,7 +25,7 @@
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/dela-gothic-one.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/schibsted-grotesk.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=1afea406">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Foldwiki", "description": "Throw in notes, PDFs, people and projects. Claude sorts them into linked Obsidian notes, after you say yes. Free, and no code or terminal needed.", "url": "https://foldwiki.github.io/", "inLanguage": "en", "image": "https://foldwiki.github.io/og.png", "applicationCategory": "ProductivityApplication", "operatingSystem": "Windows, macOS", "license": "https://opensource.org/license/mit", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
 <script type="application/json" id="words">{"say": {"mess": ["", "Fold these notes", ""], "plan": ["The plan: 16 scraps go into 5 notes. Nothing has changed yet.", "Yes, fold them", "No, leave it"], "done": ["16 scraps folded into 5 linked notes.", "Undo the last fold", ""]}, "back": "Everything is back where it was.", "fine": "Fine. Nothing changed.", "copied": "Copied. Now paste it into Claude.", "selected": "Selected. Copy it with your keyboard or a long press."}</script>
 </head>
@@ -94,7 +94,7 @@
     <div class="throws">
       <article class="big"><h3>Hand Claude a file</h3><p>A lecture PDF, a paper, a report. Claude reads it and breaks it into notes, one idea each, with page numbers and links to what you already have.</p><p class="hand">“break this into notes”</p></article>
       <article><h3>Say it</h3><p>Half a sentence is enough. It’s saved word for word, and sorted later.</p><p class="hand">“drop this: call the tiler in March”</p></article>
-      <article class="mark"><h3>Click a bookmark</h3><p>Drag this ribbon to your bookmarks bar. On any page, select some text and click it: the text and the link land in your Inbox. You need the Obsidian app.</p><p><a class="ribbon" id="ribbon" href="javascript:(()=&gt;{const cut=(x,n)=&gt;{let a=[...x];while(encodeURIComponent(a.join(&#x27;&#x27;)).length&gt;n)a=a.slice(0,-20);return a.join(&#x27;&#x27;)},s=String(getSelection()).trim(),q=cut(s,1200),t=(document.title||&#x27;Page&#x27;).replace(/[\\/:*?&quot;&lt;&gt;|#^[\]]/g,&#x27; &#x27;).replace(/\s+/g,&#x27; &#x27;).trim(),d=new Date().toLocaleDateString(&#x27;sv&#x27;);location.href=&#x27;obsidian://new?silent=true&amp;file=&#x27;+encodeURIComponent(&#x27;Inbox/&#x27;+d+&#x27; &#x27;+cut(t,240).trim())+&#x27;&amp;content=&#x27;+encodeURIComponent(&#x27;Source: &#x27;+location.href+(q?&#x27;\n\n&#x27;+q+(q===s?&#x27;&#x27;:&#x27; [...]&#x27;):&#x27;&#x27;))})()">Throw in Obsidian</a></p></article>
+      <article class="mark"><h3>Click a bookmark</h3><p>Drag this ribbon to your bookmarks bar. On any page, select some text and click it: the text and the link land in your Inbox. You need the Obsidian app. No bar? Press Ctrl+Shift+B, or ⌘⇧B on a Mac.</p><p><a class="ribbon" id="ribbon" href="javascript:(()=&gt;{const cut=(x,n)=&gt;{let a=[...x];while(encodeURIComponent(a.join(&#x27;&#x27;)).length&gt;n)a=a.slice(0,-20);return a.join(&#x27;&#x27;)},s=String(getSelection()).trim(),q=cut(s,1200),t=(document.title||&#x27;Page&#x27;).replace(/[\\/:*?&quot;&lt;&gt;|#^[\]]/g,&#x27; &#x27;).replace(/\s+/g,&#x27; &#x27;).trim(),u=new URL(location.href),d=new Date().toLocaleDateString(&#x27;sv&#x27;);[...u.searchParams.keys()].forEach(k=&gt;/^(utm_|_g|_hs|mc_|fbclid|gclid|msclkid)/.test(k)&amp;&amp;u.searchParams.delete(k));location.href=&#x27;obsidian://new?silent=true&amp;file=&#x27;+encodeURIComponent(&#x27;Inbox/&#x27;+d+&#x27; &#x27;+cut(t,240).trim())+&#x27;&amp;content=&#x27;+encodeURIComponent(&#x27;Source: &#x27;+u.href+(q?&#x27;\n\n&#x27;+q+(q===s?&#x27;&#x27;:&#x27; [...]&#x27;):&#x27;&#x27;))})()">Throw in Obsidian</a></p></article>
       <article><h3>Clip a whole article</h3><p>Get the free <a href="https://obsidian.md/clipper">Obsidian Web Clipper</a> and set its folder to Inbox. It also works in Safari on iPhone.</p></article>
       <article><h3>Connect a normal Claude chat</h3><p>In the desktop app, add Foldwiki <a href="#byhand">by hand</a> and the <a href="https://claude.com/connectors/filesystem">Filesystem</a> connector, and pick your notes folder. Any chat can then file things for you. This is what people call MCP.</p></article>
     </div>
@@ -140,9 +140,9 @@ I am not technical. Do the steps yourself, and before each permission tell me in
    claude plugin marketplace add foldwiki/foldwiki
    claude plugin install foldwiki@foldwiki
    If there is no "claude" command on this computer, download the repository instead and copy each folder inside plugin/skills to my personal Claude skills folder (~/.claude/skills), adding "foldwiki-" to the start of its name. Do not overwrite anything that is already there.
-2. Find my notes. Obsidian keeps a list of its vaults in a file called obsidian.json in its settings folder. Look there first, then for folders that contain ".obsidian" in my Documents folder. Look at names only and do not open any notes. If you find one, ask me if it is the right one. If you find several, ask me which. If you find none, suggest a new folder called "My Notes" in Documents and create it after I say yes.
+2. Find my notes. Obsidian keeps a list of its vaults in a file called obsidian.json in its settings folder. Look there first, then for folders that contain ".obsidian" in my Documents folder. Look at names only and do not open any notes. Then ask me which folder to use. Always include the choice of a new, empty folder called "My Notes" in Documents, so I can try Foldwiki without touching the notes I have. Create it only after I say yes.
 3. Read the plugin's setup skill (skills/setup/SKILL.md, in the folder where the plugin was installed) and follow it for that folder.
-4. Finish by telling me how to open that folder next time (a new session in the Code tab of the desktop app if I am using the app; the terminal only if I am already in one), and the three things I can say: "drop this", "fold my inbox" and "undo the last fold".</pre>
+4. Finish by telling me how to open that folder next time (a new session in the Code tab of the desktop app if I am using the app; the terminal only if I am already in one), and what I can say: "drop this", "fold my inbox", "what do I know about...", "undo the last fold" and "update Foldwiki".</pre>
       <p id="copied" role="status"></p>
     </div>
     <p class="pdf">Sending it to a friend? <a href="foldwiki-start.pdf">Download the guide (PDF)</a></p>
@@ -178,6 +178,6 @@ I am not technical. Do the steps yourself, and before each permission tell me in
   <p>Foldwiki is an independent project, not affiliated with Obsidian or Anthropic. This site sets no cookies and has no trackers. <a href="https://github.com/foldwiki/foldwiki/issues">Report a problem</a></p>
   <p class="langs"><a href="./" lang="en" hreflang="en" aria-current="page">English</a> <a href="de/" lang="de" hreflang="de">Deutsch</a> <a href="es/" lang="es" hreflang="es">Español</a> <a href="fr/" lang="fr" hreflang="fr">Français</a> <a href="it/" lang="it" hreflang="it">Italiano</a> <a href="pt/" lang="pt" hreflang="pt">Português</a></p>
 </div></footer>
-<script type="module" src="main.js"></script>
+<script type="module" src="main.js?v=602683f1"></script>
 </body>
 </html>
